@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psikotes Online - Platform Evaluasi Diri</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-brain"></i> MindTest
+            </div>
+            <div class="nav-links">
+                <a href="#" onclick="app.showPage('home')" class="active">Beranda</a>
+                <a href="#" onclick="app.showPage('about')">Tentang</a>
+                <a href="#" onclick="app.showPage('contact')">Kontak</a>
+            </div>
+            <div class="auth-buttons">
+                <button class="btn-secondary" onclick="app.showPage('login-admin')">Admin</button>
+                <button class="btn-primary" onclick="app.startTestFlow()">Mulai Tes</button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <!-- Home Section -->
+            <section id="home" class="page-section active">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h1>Kenali Potensi Diri Anda Melalui <span class="highlight">Psikotes Online</span></h1>
+                        <p>Platform tes psikologi terpercaya untuk membantu Anda memahami kepribadian, minat, dan bakat
+                            secara akurat dan cepat.</p>
+                        <div class="hero-actions">
+                            <button class="btn-primary btn-lg" onclick="app.startTestFlow()">Ambil Tes Sekarang <i
+                                    class="fa-solid fa-arrow-right"></i></button>
+                            <button class="btn-outline btn-lg" onclick="app.showPage('about')">Pelajari Lebih
+                                Lanjut</button>
+                        </div>
+                        <div class="stats-preview">
+                            <div class="stat-item">
+                                <span class="stat-number">100+</span>
+                                <span class="stat-label">Pengguna</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">98%</span>
+                                <span class="stat-label">Akurasi</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">24/7</span>
+                                <span class="stat-label">Akses</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <!-- Placeholder for illustrative image/abstract shape -->
+                        <div class="abstract-shape shape-1"></div>
+                        <div class="abstract-shape shape-2"></div>
+                        <div class="abstract-card">
+                            <i class="fa-solid fa-user-check"></i>
+                            <span>Analisis Detail</span>
+                        </div>
+                        <div class="abstract-card card-2">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <span>Hasil Instan</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="page-section hidden">
+                <div class="container-md">
+                    <div class="card about-card">
+                        <div class="text-center">
+                            <h2>Tentang MindTest</h2>
+                            <p class="section-subtitle">Mengenal lebih dekat platform evaluasi diri ini.</p>
+                        </div>
+                        <div class="about-content">
+                            <div class="about-description">
+                                <p><strong>MindTest</strong> adalah platform psikotes online yang dirancang untuk
+                                    memenuhi kebutuhan evaluasi kepribadian secara cepat, akurat, dan mudah diakses.
+                                    Proyek ini dikembangkan sebagai bagian dari penelitian Tugas Akhir untuk
+                                    menggabungkan psikologi dan teknologi informasi.</p>
+                                <p>Kami percaya bahwa setiap individu memiliki potensi unik yang perlu digali. Melalui
+                                    metode tes yang terstandarisasi, kami membantu Anda memahami diri sendiri dengan
+                                    lebih baik.</p>
+                            </div>
+
+                            <div class="features-grid">
+                                <div class="feature-box">
+                                    <i class="fa-solid fa-clipboard-check"></i>
+                                    <h4>Akurasi Tinggi</h4>
+                                    <p>Soal disusun berdasarkan standar psikometri.</p>
+                                </div>
+                                <div class="feature-box">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <h4>Privasi Aman</h4>
+                                    <p>Data diri dan hasil tes Anda dijamin kerahasiaannya.</p>
+                                </div>
+                                <div class="feature-box">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    <h4>Hasil Instan</h4>
+                                    <p>Dapatkan analisis lengkap segera setelah tes selesai.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="page-section hidden">
+                <div class="container-sm">
+                    <div class="card contact-card">
+                        <div class="text-center">
+                            <h2>Hubungi Kami</h2>
+                            <p class="section-subtitle">Kami siap mendengar masukan dan pertanyaan Anda.</p>
+                        </div>
+
+                        <div class="contact-layout">
+                            <form class="contact-form" onsubmit="event.preventDefault(); app.submitContactForm();">
+                                <div class="form-group">
+                                    <label>Nama Lengkap</label>
+                                    <input type="text" id="contactName" required placeholder="Nama Anda">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="contactEmail" required placeholder="email@anda.com">
+                                </div>
+                                <div class="form-group">
+                                    <label>Pesan</label>
+                                    <textarea class="form-control" id="contactMessage" rows="4" required
+                                        placeholder="Apa yang ingin Anda sampaikan?"></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary full-width">Kirim Pesan</button>
+                            </form>
+
+                            <div class="contact-info-box">
+                                <div class="info-row">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <div>
+                                        <strong>Email</strong>
+                                        <p>support@mindtest.com</p>
+                                    </div>
+                                </div>
+                                <div class="info-row">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <div>
+                                        <strong>Alamat</strong>
+                                        <p>selong.pancor<br>Jl. TGKH.Zainul majdi 123, Kota selong</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Register/User Data Section -->
+            <section id="user-entry" class="page-section hidden">
+                <div class="container-sm">
+                    <div class="card form-card">
+                        <h2>Data Diri Peserta</h2>
+                        <p>Mohon isi data diri Anda sebelum memulai tes.</p>
+                        <form id="userForm" onsubmit="event.preventDefault(); app.submitUserData();">
+                            <div class="form-group">
+                                <label>Nama Lengkap</label>
+                                <input type="text" id="userName" required placeholder="Contoh: Budi Santoso">
+                            </div>
+                            <div class="form-group">
+                                <label>Usia</label>
+                                <input type="number" id="userAge" required placeholder="Contoh: 21">
+                            </div>
+                            <div class="form-group">
+                                <label>Jenis Tes</label>
+                                <select id="testType" class="form-control" required
+                                    style="width:100%; padding:0.8rem; border:1px solid #e2e8f0; border-radius:0.5rem;">
+                                    <option value="personality">Tes Kepribadian</option>
+                                    <option value="iq">Tes IQ / Inteligensi</option>
+                                    <option value="aptitude">Tes Minat Bakat</option>
+                                    <option value="logic">Tes Logika</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-primary full-width">Lanjut ke Tes</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Test Section -->
+            <section id="test-interface" class="page-section hidden">
+                <div class="container-md">
+                    <div class="test-header">
+                        <div class="progress-container">
+                            <div class="progress-info">
+                                <span id="question-counter">Soal 1 dari 10</span>
+                                <span id="timer">00:00</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div id="progress-bar" class="progress-bar-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card question-card">
+                        <h3 id="question-text">Loading Soal...</h3>
+                        <div id="options-container" class="options-grid">
+                            <!-- Options will be injected here -->
+                        </div>
+                    </div>
+
+                    <div class="test-controls">
+                        <button id="prevBtn" class="btn-secondary" onclick="app.prevQuestion()"
+                            disabled>Kembali</button>
+                        <button id="nextBtn" class="btn-primary" onclick="app.nextQuestion()">Selanjutnya</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Result Section -->
+            <section id="result-page" class="page-section hidden">
+                <div class="container-sm">
+                    <div class="card result-card">
+                        <div class="result-header">
+                            <i class="fa-solid fa-trophy result-icon"></i>
+                            <h2>Hasil Tes Anda</h2>
+                            <p>Terima kasih telah menyelesaikan tes.</p>
+                        </div>
+                        <div class="score-display">
+                            <div class="score-circle">
+                                <span id="final-score">0</span>
+                                <small>Poin</small>
+                            </div>
+                            <h3 id="result-category">Kategori</h3>
+                        </div>
+                        <div class="result-description" id="result-desc">
+                            <!-- Description -->
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-primary" onclick="window.print()">Cetak Hasil</button>
+                            <button class="btn-outline" onclick="app.showPage('home')">Ke Beranda</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Login -->
+            <section id="login-admin" class="page-section hidden">
+                <div class="container-sm">
+                    <div class="card form-card">
+                        <h2>Login Admin</h2>
+                        <form onsubmit="event.preventDefault(); app.loginAdmin();">
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" id="adminPassword" required placeholder="Masukkan Password">
+                                <small
+                                    style="color: #64748B; font-size: 0.8rem; display: block; margin-top: 5px;">Password
+                                    default: 123</small>
+                            </div>
+                            <button type="submit" class="btn-primary full-width">Masuk</button>
+                            <button type="button" class="btn-link" onclick="app.showPage('home')">Kembali</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Dashboard -->
+            <section id="admin-dashboard" class="page-section hidden">
+                <div class="dashboard-layout">
+                    <aside class="sidebar">
+                        <h3>Admin Panel</h3>
+                        <ul>
+                            <li onclick="app.showAdminTab('questions')" class="active-tab">Manajemen Soal</li>
+                            <li onclick="app.showAdminTab('users')">Data Peserta</li>
+                            <li onclick="app.showAdminTab('messages')">Pesan Masuk</li>
+                            <li onclick="app.showAdminTab('settings')">Pengaturan</li>
+                            <li onclick="app.logoutAdmin()" class="danger">Keluar</li>
+                        </ul>
+                    </aside>
+                    <div class="dashboard-content">
+                        <div id="admin-questions" class="admin-tab active">
+                            <div class="tab-header">
+                                <div>
+                                    <h2>Manajemen Soal</h2>
+                                    <select id="adminQuestionFilter" class="form-control"
+                                        style="width: auto; display: inline-block; margin-top: 0.5rem; padding: 0.4rem;"
+                                        onchange="app.loadAdminData()">
+                                        <option value="personality">Tes Kepribadian</option>
+                                        <option value="iq">Tes IQ / Inteligensi</option>
+                                        <option value="aptitude">Tes Minat Bakat</option>
+                                        <option value="logic">Tes Logika</option>
+                                    </select>
+                                </div>
+                                <button class="btn-primary btn-sm" onclick="app.addQuestionModal()">+ Tambah
+                                    Soal</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Pertanyaan</th>
+                                            <th>Kategori</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="question-table-body">
+                                        <!-- Rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="admin-users" class="admin-tab hidden">
+                            <div class="tab-header">
+                                <h2>Riwayat Tes Peserta</h2>
+                                <button class="btn-outline btn-sm" onclick="app.exportData()">Export Word</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Tanggal</th>
+                                            <th>Nama</th>
+                                            <th>Usia</th>
+                                            <th>Skor</th>
+                                            <th>Hasil</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="user-table-body">
+                                        <!-- Rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="admin-messages" class="admin-tab hidden">
+                            <div class="tab-header">
+                                <h2>Pesan Masuk</h2>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Tanggal</th>
+                                            <th>Nama</th>
+                                            <th>Email</th>
+                                            <th>Pesan</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="message-table-body">
+                                        <!-- Rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="admin-settings" class="admin-tab hidden">
+                            <div class="tab-header">
+                                <h2>Pengaturan Admin</h2>
+                            </div>
+                            <div class="card" style="max-width: 500px">
+                                <h3>Ubah Password</h3>
+                                <p style="margin-bottom: 1rem; color: #64748B">Ganti password default admin untuk
+                                    keamanan.</p>
+                                <form onsubmit="event.preventDefault(); app.changeAdminPassword();">
+                                    <div class="form-group">
+                                        <label>Password Baru</label>
+                                        <input type="password" id="newAdminPassword" required minlength="4">
+                                    </div>
+                                    <button type="submit" class="btn-primary">Simpan Password Baru</button>
+                                    <button type="button" class="btn-secondary" onclick="app.resetAdminPassword()">Reset
+                                        ke Default</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>&copy; 2026 MindTest - Tugas Akhir. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Generic Modal -->
+    <div id="questionModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Edit Soal</h3>
+                <button class="modal-close" onclick="app.closeModal()">&times;</button>
+            </div>
+            <form id="questionForm" onsubmit="event.preventDefault(); app.saveQuestion();">
+                <input type="hidden" id="editQuestionId">
+                <div class="form-group">
+                    <label>Pertanyaan</label>
+                    <textarea class="form-control" id="editQuestionText" required rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Kategori</label>
+                    <input type="text" id="editQuestionCategory" required>
+                </div>
+
+                <label>Pilihan Jawaban (Teks - Skor)</label>
+                <div id="editOptionsContainer" class="options-edit-grid">
+                    <!-- Options injected here -->
+                </div>
+                <button type="button" class="btn-secondary btn-sm" onclick="app.addOptionInput()"
+                    style="margin-top:0.5rem">+ Tambah Opsi</button>
+
+                <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="btn-secondary" onclick="app.closeModal()">Batal</button>
+                    <button type="submit" class="btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
